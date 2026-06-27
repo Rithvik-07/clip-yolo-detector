@@ -1,0 +1,69 @@
+
+
+services:
+  api:
+    build: .
+    container_name: clip_yolo_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./outputs:/app/outputs
+      - ./fewshot:/app/fewshot
+      - ./datasets:/app/datasets
+    environment:
+      - YOLO_MODEL=yolov8m.pt
+      - CLIP_MODEL=ViT-B/16
+      - PROTOTYPE_STORE=/app/fewshot/prototype_bank.json
+      - YOLO_CONFIDENCE=0.1  
+    # Uncomment if you have an NVIDIA GPU:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  ui:
+    build: .
+    container_name: clip_yolo_ui
+    command: python ui/gradio_app.py
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./outputs:/app/outputs
+      - ./fewshot:/app/fewshot
+    environment:
+      - YOLO_MODEL=yolov8m.pt
+      - CLIP_MODEL=ViT-B/16
+      - PROTOTYPE_STORE=/app/fewshot/prototype_bank.json
+    depends_on:
+      - api
+
+  # One-off accuracy evaluation against a labeled benchmark dataset.
+  # Doesn't stay running like api/ui — invoke it with `docker compose run`.
+  # See eval/EVAL_README.md for how to get a dataset into ./datasets first.
+  eval:
+    build: .
+    container_name: clip_yolo_eval
+    entrypoint: ["python", "-m", "eval.run_eval"]
+    command:
+      - "--images-dir=/app/datasets/coco_subset/images"
+      - "--ann-file=/app/datasets/coco_subset/annotations/instances_val2017_subset.json"
+      - "--mode=hybrid"
+      - "--output-dir=/app/outputs/eval_hybrid"
+    volumes:
+      - ./outputs:/app/outputs
+      - ./datasets:/app/datasets
+      - ./fewshot:/app/fewshot
+    environment:
+      - YOLO_MODEL=yolov8m.pt
+      - CLIP_MODEL=ViT-B/16
+    # Uncomment if you have an NVIDIA GPU + nvidia-container-toolkit:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]

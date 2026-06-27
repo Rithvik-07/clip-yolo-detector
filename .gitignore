@@ -1,0 +1,10 @@
+datasets/ 
+outputs/ 
+*.pt 
+*.zip 
+__pycache__/ 
+*.pyc 
+*.mp4 
+*.avi 
+fewshot/prototype_bank.json 
+.env

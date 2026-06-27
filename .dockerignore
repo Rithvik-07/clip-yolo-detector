@@ -1,0 +1,9 @@
+datasets/ 
+outputs/ 
+*.pt 
+*.zip 
+__pycache__/ 
+*.pyc 
+.git/ 
+*.mp4 
+*.avi
