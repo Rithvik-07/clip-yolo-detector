@@ -237,6 +237,7 @@ Environment variables (can be set in `docker-compose.yml` or `.env`):
 | `yolov8n.pt` | 6 MB | ⚡⚡⚡ | ★★☆ |
 | `yolov8s.pt` | 22 MB | ⚡⚡ | ★★★ |
 | `yolov8m.pt` | 52 MB | ⚡ | ★★★★ |
+| `yolov8x.pt` | 78 MB | ⚡⚡⚡ | ★★★★☆ |
 | `yolo12n.pt` | — | ⚡⚡⚡ | ★★★ |
 
 ### CLIP model options
