@@ -4,7 +4,7 @@ A production-ready multimodal detection system combining **YOLOv12** (via Ultral
 
 ---
 
-## ✨ Features
+##  Features
 
 | Feature | Description |
 |---|---|
@@ -19,7 +19,7 @@ A production-ready multimodal detection system combining **YOLOv12** (via Ultral
 
 ---
 
-## 🗂 Project Structure
+##  Project Structure
 
 ```
 clip_yolo_detector/
@@ -53,7 +53,7 @@ clip_yolo_detector/
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### 1. Clone and install
 
@@ -95,7 +95,7 @@ docker compose up --build
 
 ---
 
-## 🖥 CLI Usage
+##  CLI Usage
 
 ### Standard detection
 
@@ -144,7 +144,7 @@ python infer.py --webcam 0 --mode hybrid --prompts "person"
 
 ---
 
-## 🌐 REST API Reference
+##  REST API Reference
 
 Base URL: `http://localhost:8000`
 
@@ -220,7 +220,7 @@ Remove a registered class.
 
 ---
 
-## ⚙️ Configuration
+##  Configuration
 
 Environment variables (can be set in `docker-compose.yml` or `.env`):
 
@@ -250,7 +250,7 @@ Environment variables (can be set in `docker-compose.yml` or `.env`):
 
 ---
 
-## 🔍 Detection Modes Explained
+##  Detection Modes Explained
 
 ### Standard
 YOLO detects objects and assigns its built-in COCO class labels.
@@ -266,7 +266,7 @@ Both few-shot and zero-shot are run; a weighted score `0.4 × YOLO_conf + 0.6 ×
 
 ---
 
-## 📊 Architecture
+##  Architecture
 
 ```
 Image / Video / Webcam
@@ -302,7 +302,7 @@ Image / Video / Webcam
 
 ---
 
-## 🛠 Development
+##  Development
 
 ### Run tests
 ```bash
